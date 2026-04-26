@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Fredoka font for child-friendly typography */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap');
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Magical Fantasy Theme - Purple, Blue, Gold */
+    --background: 270 50% 12%;
+    --foreground: 270 20% 95%;
+
+    --card: 270 40% 18%;
+    --card-foreground: 270 20% 95%;
+
+    --popover: 270 40% 15%;
+    --popover-foreground: 270 20% 95%;
+
+    /* Magical Purple */
+    --primary: 270 60% 50%;
+    --primary-foreground: 270 20% 98%;
+
+    /* Celestial Blue */
+    --secondary: 220 70% 55%;
+    --secondary-foreground: 220 20% 98%;
+
+    --muted: 270 30% 25%;
+    --muted-foreground: 270 15% 70%;
+
+    /* Golden Accent */
+    --accent: 45 90% 55%;
+    --accent-foreground: 45 90% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 270 30% 30%;
+    --input: 270 30% 25%;
+    --ring: 270 60% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom game colors */
+    --magic-purple: 270 60% 50%;
+    --magic-purple-glow: 270 70% 60%;
+    --celestial-blue: 220 70% 55%;
+    --celestial-blue-glow: 220 80% 65%;
+    --golden: 45 90% 55%;
+    --golden-glow: 45 100% 65%;
+    --lilac-soft: 270 40% 85%;
+    --heart-red: 0 75% 55%;
+    --heart-empty: 270 20% 40%;
+    
+    /* Pixelated border */
+    --pixel-border: 4px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-fredoka;
+  }
+}
+
+@layer components {
+  /* Pixelated border style inspired by Minecraft */
+  .pixel-border {
+    border-style: solid;
+    border-width: 4px;
+    border-image: linear-gradient(
+      135deg,
+      hsl(var(--magic-purple-glow)) 0%,
+      hsl(var(--magic-purple)) 50%,
+      hsl(var(--celestial-blue)) 100%
+    ) 1;
+    image-rendering: pixelated;
+  }
+
+  .pixel-border-golden {
+    border-style: solid;
+    border-width: 4px;
+    border-image: linear-gradient(
+      135deg,
+      hsl(var(--golden-glow)) 0%,
+      hsl(var(--golden)) 50%,
+      hsl(var(--golden-glow)) 100%
+    ) 1;
+  }
+
+  /* Magical glow effect */
+  .magic-glow {
+    box-shadow: 
+      0 0 10px hsl(var(--magic-purple) / 0.5),
+      0 0 20px hsl(var(--magic-purple) / 0.3),
+      0 0 30px hsl(var(--magic-purple) / 0.1);
+  }
+
+  .golden-glow {
+    box-shadow: 
+      0 0 10px hsl(var(--golden) / 0.5),
+      0 0 20px hsl(var(--golden) / 0.3);
+  }
+
+  /* Parchment/scroll background */
+  .parchment-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(270 30% 20%) 0%,
+      hsl(270 35% 25%) 50%,
+      hsl(270 30% 22%) 100%
+    );
+  }
+
+  /* Button press effect */
+  .btn-press {
+    transition: transform 0.1s ease-out;
+  }
+  
+  .btn-press:active {
+    transform: translateY(4px) scale(0.98);
+  }
+
+  /* Magical sparkle animation */
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-heart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  @keyframes coin-spin {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+  }
+
+  @keyframes dice-shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+  }
+
+  @keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-heart {
+    animation: pulse-heart 0.5s ease-in-out;
+  }
+
+  .animate-coin-spin {
+    animation: coin-spin 0.6s ease-out;
+  }
+
+  .animate-dice-shake {
+    animation: dice-shake 0.1s ease-in-out infinite;
+  }
+}
