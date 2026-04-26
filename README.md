@@ -1,5 +1,7 @@
 # RPG Aventura Mágica ✨
 
+**[Ver demo ao vivo →](https://fredpiuma.github.io/rpg-com-ia/)**
+
 Um protótipo de RPG interativo onde a **Inteligência Artificial narra a história em tempo real**, tornando cada aventura única e praticamente infinita. Criado com foco em crianças de 6 a 9 anos, mas com uma arquitetura preparada para qualquer público.
 
 ---
